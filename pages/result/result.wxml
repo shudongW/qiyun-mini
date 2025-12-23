@@ -1,0 +1,247 @@
+<view class="container {{isFullScreen ? 'fullscreen-mode' : ''}}">
+  <!-- 标题部分 -->
+  <view class="page-title">流年大运走势图 (100年)</view>
+  
+  <!-- 人生巅峰年份 -->
+  <view class="peak-year-section" wx:if="{{peakYearInfo}}">
+    <view class="peak-year-label">人生巅峰年份:</view>
+    <view class="peak-year-value">{{peakYearInfo.year}}年 ({{peakYearInfo.ganZhi}}) - {{peakYearInfo.age}}岁，评分 {{peakYearInfo.score}}</view>
+  </view>
+  
+  <!-- K线图说明 -->
+  <view class="chart-note">
+    <text class="note-green">绿色K线代表运势上涨（吉）</text>
+    <text class="note-separator">，</text>
+    <text class="note-red">红色K线代表运势下跌（凶）</text>
+    <text class="note-separator">。</text>
+    <text class="note-star">★标记为全盘最高运势点</text>
+  </view>
+  
+  <!-- K线图容器 -->
+  <view class="chart-container">
+    <view class="chart-title">人生流年大运K线图</view>
+    
+    <!-- 大运标记 -->
+    <view class="da-yun-marks">
+      <view class="mark-item">童限</view>
+      <view class="mark-item">戊寅</view>
+      <view class="mark-item">己卯</view>
+      <view class="mark-item">庚辰</view>
+      <view class="mark-item">辛巳</view>
+      <view class="mark-item">壬午</view>
+      <view class="mark-item">癸未</view>
+      <view class="mark-item">甲申</view>
+      <view class="mark-item">乙酉</view>
+      <view class="mark-item">丙戌</view>
+      <view class="mark-item">丁亥</view>
+    </view>
+    
+    <!-- K线图区域 -->
+    <view class="kline-area">
+      <!-- 原生Canvas绘制K线图 -->
+      <canvas type="2d" id="klineCanvas" class="kline-canvas"></canvas>
+      
+      <!-- 全屏按钮 -->
+      <view class="fullscreen-btn" bindtap="navigateToKlinePage">
+        <text class="fullscreen-icon">🔍</text>
+        <text class="fullscreen-text">全屏预览</text>
+      </view>
+      
+      <!-- 加载提示 -->
+      <view class="kline-loading" wx:if="{{!chartDataReady}}">
+        <text>正在加载K线图...</text>
+      </view>
+    </view>
+    
+    <!-- 运势图例 -->
+    <view class="luck-legend">
+      <view class="legend-item">
+        <view class="legend-dot green"></view>
+        <view class="legend-text">吉运 (↑)</view>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot red"></view>
+        <view class="legend-text">凶运 (↓)</view>
+      </view>
+    </view>
+    
+    <!-- 四柱信息 -->
+    <view class="four-pillars-bar">
+      <view class="pillar-item">年柱</view>
+      <view class="pillar-value">{{analysisResult.analysis.bazi[0] || '-'}}</view>
+      <view class="pillar-item">月柱</view>
+      <view class="pillar-value">{{analysisResult.analysis.bazi[1] || '-'}}</view>
+      <view class="pillar-item">日柱</view>
+      <view class="pillar-value">{{analysisResult.analysis.bazi[2] || '-'}}</view>
+      <view class="pillar-item">时柱</view>
+      <view class="pillar-value">{{analysisResult.analysis.bazi[3] || '-'}}</view>
+    </view>
+  </view>
+  
+  <!-- 命理总评 -->
+  <view class="rating-section">
+    <view class="rating-title">命理总评</view>
+    <progress percent="{{summaryScore * 10}}" stroke-width="10" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+    <view class="rating-text">{{summaryScore}}/10</view>
+    <view class="rating-content">{{summaryContent}}</view>
+  </view>
+  
+  <!-- 各维度分析卡片 -->
+  <view class="analysis-grid">
+    <!-- 币圈交易运势 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">💰</view>
+        <view class="card-title">币圈交易运势</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="crypto-years" wx:if="{{analysisResult.analysis.cryptoYear}}">
+          <view class="crypto-label">暴富流年:</view>
+          <view class="crypto-values">{{analysisResult.analysis.cryptoYear}}</view>
+        </view>
+        <view class="crypto-strategy" wx:if="{{analysisResult.analysis.cryptoStyle}}">
+          <view class="strategy-label">推荐:</view>
+          <view class="strategy-value">{{analysisResult.analysis.cryptoStyle}}</view>
+        </view>
+        <view class="card-desc">{{analysisResult.analysis.crypto || ''}}</view>
+      </view>
+      <progress percent="{{cryptoScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{cryptoScore}}/10</view>
+    </view>
+    
+    <!-- 性格分析 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">🧠</view>
+        <view class="card-title">性格分析</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.personality || ''}}</view>
+      </view>
+      <progress percent="{{personalityScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{personalityScore}}/10</view>
+    </view>
+    
+    <!-- 事业行业 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">💼</view>
+        <view class="card-title">事业行业</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.industry || ''}}</view>
+      </view>
+      <progress percent="{{industryScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{industryScore}}/10</view>
+    </view>
+    
+    <!-- 发展风水 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">🏠</view>
+        <view class="card-title">发展风水</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.fengShui || ''}}</view>
+      </view>
+      <progress percent="{{fengShuiScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{fengShuiScore}}/10</view>
+    </view>
+    
+    <!-- 财富层级 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">💎</view>
+        <view class="card-title">财富层级</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.wealth || ''}}</view>
+      </view>
+      <progress percent="{{wealthScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{wealthScore}}/10</view>
+    </view>
+    
+    <!-- 婚姻情感 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">❤️</view>
+        <view class="card-title">婚姻情感</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.marriage || ''}}</view>
+      </view>
+      <progress percent="{{marriageScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{marriageScore}}/10</view>
+    </view>
+    
+    <!-- 身体健康 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">🏥</view>
+        <view class="card-title">身体健康</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.health || ''}}</view>
+      </view>
+      <progress percent="{{healthScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{healthScore}}/10</view>
+    </view>
+    
+    <!-- 六亲关系 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">👨‍👩‍👧‍👦</view>
+        <view class="card-title">六亲关系</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-desc">{{analysisResult.analysis.family || ''}}</view>
+      </view>
+      <progress percent="{{familyScore * 10}}" stroke-width="8" color="#4CAF50" backgroundColor="#e0e0e0" class="rating-bar"></progress>
+      <view class="rating-text">{{familyScore}}/10</view>
+    </view>
+    
+    <!-- 评分讲解 -->
+    <view class="analysis-card">
+      <view class="card-header">
+        <view class="card-icon">📊</view>
+        <view class="card-title">评分讲解</view>
+        <view class="card-star">⭐</view>
+      </view>
+      <view class="card-content">
+        <view class="score-level">
+          <view class="level-item">
+            <view class="level-range">0-2分</view>
+            <view class="level-desc">极差</view>
+          </view>
+          <view class="level-item">
+            <view class="level-range">3-4分</view>
+            <view class="level-desc">差</view>
+          </view>
+          <view class="level-item">
+            <view class="level-range">5-6分</view>
+            <view class="level-desc">一般</view>
+          </view>
+          <view class="level-item">
+            <view class="level-range">7-8分</view>
+            <view class="level-desc">好</view>
+          </view>
+          <view class="level-item">
+            <view class="level-range">9-10分</view>
+            <view class="level-desc">极好</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 返回按钮 -->
+  <button class="btn btn-primary" bindtap="goBack">返回首页</button>
+</view>

@@ -1,0 +1,521 @@
+/* pages/result/result.wxss */
+
+/* 结果页面特定样式 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+/* 人生巅峰年份 */
+.peak-year-section {
+  background-color: #fffae6;
+  border: 2rpx solid #ffe79e;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.peak-year-label {
+  font-weight: bold;
+  color: #d48806;
+  font-size: 28rpx;
+}
+
+.peak-year-value {
+  font-weight: bold;
+  color: #d48806;
+  font-size: 28rpx;
+}
+
+/* K线图说明 */
+.chart-note {
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+
+.note-green {
+  color: #52c41a;
+}
+
+.note-red {
+  color: #ff4d4f;
+}
+
+.note-star {
+  color: #faad14;
+}
+
+.note-separator {
+  color: #999;
+}
+
+/* K线图容器 */
+.chart-container {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.chart-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+/* 大运标记 */
+.da-yun-marks {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  font-size: 20rpx;
+  color: #999;
+}
+
+.mark-item {
+  text-align: center;
+  flex: 1;
+}
+
+/* K线图区域 */
+.kline-area {
+  position: relative;
+  height: 500rpx;
+  background-color: #fafafa;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  cursor: pointer;
+}
+
+/* K线图占位符 */
+.kline-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* K线图加载状态 */
+.kline-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #999;
+  font-size: 24rpx;
+  background-color: rgba(250, 250, 250, 0.8);
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  z-index: 10;
+}
+
+/* Canvas样式 */
+.kline-canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #fafafa;
+}
+
+/* 全屏按钮 */
+.fullscreen-btn {
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 12rpx 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #666;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fullscreen-btn:hover {
+  background-color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.fullscreen-icon {
+  font-size: 24rpx;
+}
+
+/* 运势图例 */
+.luck-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.legend-dot.green {
+  background-color: #52c41a;
+}
+
+.legend-dot.red {
+  background-color: #ff4d4f;
+}
+
+/* 四柱信息栏 */
+.four-pillars-bar {
+  background-color: #1a1a1a;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30rpx;
+  font-size: 28rpx;
+}
+
+.pillar-item {
+  color: #fff;
+  font-weight: bold;
+}
+
+.pillar-value {
+  color: #40a9ff;
+  font-weight: bold;
+}
+
+/* 命理总评 */
+.rating-section {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.rating-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.rating-bar {
+  width: 100%;
+  height: 16rpx;
+  background-color: #f0f0f0;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.rating-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #40a9ff, #1890ff);
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
+}
+
+.rating-text {
+  font-size: 24rpx;
+  color: #666;
+  text-align: right;
+  margin-bottom: 15rpx;
+}
+
+.rating-content {
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* 分析卡片网格 */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 分析卡片 */
+.analysis-card {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  gap: 10rpx;
+}
+
+.card-icon {
+  font-size: 32rpx;
+}
+
+.card-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.card-star {
+  font-size: 20rpx;
+  color: #faad14;
+}
+
+/* 卡片内容 */
+.card-content {
+  flex: 1;
+  margin-bottom: 20rpx;
+}
+
+.card-desc {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 币圈交易运势特定样式 */
+.crypto-years {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+  font-size: 22rpx;
+}
+
+.crypto-label {
+  font-weight: bold;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.crypto-values {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.crypto-strategy {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 22rpx;
+}
+
+.strategy-label {
+  font-weight: bold;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.strategy-value {
+  color: #52c41a;
+  font-weight: bold;
+}
+
+/* 评分讲解特定样式 */
+.score-level {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.level-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+}
+
+.level-range {
+  color: #666;
+}
+
+.level-desc {
+  color: #333;
+  font-weight: bold;
+}
+
+/* 返回按钮样式 */
+.btn {
+  margin-top: 40rpx;
+  margin-bottom: 30rpx;
+  width: 100%;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .analysis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .four-pillars-bar {
+    flex-wrap: wrap;
+    gap: 20rpx;
+  }
+  
+  .kline-area {
+    height: 400rpx;
+  }
+}
+
+@media (max-width: 450rpx) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .luck-legend {
+    flex-direction: column;
+    align-items: center;
+    gap: 10rpx;
+  }
+  
+  .da-yun-marks {
+    flex-wrap: wrap;
+    gap: 10rpx;
+  }
+  
+  .mark-item {
+    flex: none;
+    min-width: 60rpx;
+  }
+}
+
+/* 全屏模式 */
+.fullscreen-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.fullscreen-mode .kline-area {
+  height: calc(100vh - 200rpx);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container .page-title,
+.container .peak-year-section,
+.container .chart-note,
+.container .chart-container,
+.container .rating-section,
+.container .analysis-grid,
+.container .btn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 卡片内容动画 */
+.analysis-card {
+  animation: fadeIn 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.analysis-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.analysis-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.analysis-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.analysis-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.analysis-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.analysis-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.analysis-card:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.analysis-card:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+.analysis-card:nth-child(9) {
+  animation-delay: 0.9s;
+}

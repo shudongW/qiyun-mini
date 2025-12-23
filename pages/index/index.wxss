@@ -1,0 +1,734 @@
+/* pages/index/index.wxss */
+
+/* 页面特定样式 */
+.container {
+  padding: 40rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* 标题部分 */
+.header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.main-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.sub-title {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 表单区域通用样式 */
+.form-section {
+  background-color: #fff;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 30rpx;
+}
+
+/* 表单行样式 */
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* 表单列样式 */
+.form-col {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* 输入框标签 */
+.input-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+  font-weight: 500;
+}
+
+/* 渐变背景上的输入标签 */
+.pillars-section .input-label,
+.luck-section .input-label {
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 输入框描述 */
+.input-desc {
+  font-size: 22rpx;
+  color: #999;
+  text-align: center;
+  margin-top: 8rpx;
+  display: block;
+  width: 100%;
+}
+
+/* 起运信息中的输入框描述 */
+.luck-section .input-desc {
+  color: rgba(255, 0, 0, 0.9);
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  margin: 8rpx 0;
+}
+
+/* 表单输入样式 */
+.form-input {
+  width: 100%;
+  padding: 16rpx 20rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  text-align: center;
+  height: 64rpx;
+  line-height: 32rpx;
+}
+
+/* 性别选择器样式 */
+.gender-picker {
+  width: 100%;
+  padding: 0;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+}
+
+.picker-selected {
+  width: 100%;
+  padding: 0 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+.picker-selected::after {
+  content: '▼';
+  font-size: 20rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+/* 四柱干支区域 */
+.pillars-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+  margin-bottom: 30rpx;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillars-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.pillars-section .section-title,
+.pillars-section .input-label,
+.pillars-section .birth-date-input,
+.pillars-section .pillars-grid,
+.pillars-section .calculate-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* 区域标题 */
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 渐变背景上的标题文字 */
+.pillars-section .section-title,
+.luck-section .section-title {
+  color: #fff;
+  text-shadow: 0 3rpx 6rpx rgba(0, 0, 0, 0.2);
+}
+
+.section-icon {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+  color: #fff;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.1));
+}
+
+/* 出生日期输入 */
+.birth-date-input {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  flex-wrap: wrap;
+  gap: 5rpx;
+  justify-content: center;
+}
+
+.date-input {
+  width: 130rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s ease;
+}
+
+.date-input:focus {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 4rpx rgba(255, 255, 255, 0.2);
+}
+
+.date-separator {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  width: 15rpx;
+  text-align: center;
+}
+
+.time-unit {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  width: 30rpx;
+  text-align: center;
+  line-height: 64rpx;
+}
+
+/* 出生年份输入（保留兼容） */
+.birth-year-input {
+  margin-bottom: 30rpx;
+}
+
+.year-input {
+  border: 2rpx solid #ffc107;
+}
+
+/* 四柱网格 */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 四柱项目 */
+.pillar-item {
+  text-align: center;
+}
+
+.pillar-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.pillars-section .pillar-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pillar-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #3498db;
+  background-color: #fff;
+  padding: 20rpx;
+  border: 2rpx solid #ffc107;
+  border-radius: 8rpx;
+  min-height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3rpx 9rpx rgba(0, 0, 0, 0.1);
+}
+
+.pillars-section .pillar-value {
+  color: #667eea;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 起运信息区域 */
+.luck-section {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  padding: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(250, 112, 154, 0.3);
+  margin-bottom: 30rpx;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.luck-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid2)"/></svg>');
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.luck-section .section-title,
+.luck-section .form-row,
+.luck-section .luck-direction {
+  position: relative;
+  z-index: 1;
+}
+
+/* 起运输入框 */
+.luck-input {
+  text-align: center;
+  background-color: #fff;
+  border: 2rpx solid #17a2b8;
+}
+
+/* 大运方向 */
+.luck-direction {
+  text-align: center;
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.direction-label {
+  font-weight: bold;
+  color: #fff;
+}
+
+.direction-value {
+  color: rgba(255, 255, 255, 0.9);
+  margin-left: 10rpx;
+}
+
+/* 起运信息显示容器 */
+.luck-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 8rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+  min-height: 60rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 起运信息显示值 */
+.luck-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #3498db;
+  text-align: center;
+  margin-bottom: 4rpx;
+}
+
+/* 起运信息表单行 */
+.luck-section .form-row {
+  margin-bottom: 15rpx;
+  gap: 10rpx;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 起运信息表单列 */
+.luck-section .form-col {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  max-width: 48%;
+}
+
+/* 隐藏表单 */
+.hidden-form {
+  display: none;
+}
+
+/* 按钮样式 */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 24rpx;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 20rpx;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(52, 152, 219, 0.3);
+}
+
+/* 计算按钮 */
+.calculate-btn {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+  font-size: 32rpx;
+  padding: 24rpx;
+  border: none;
+  border-radius: 12rpx;
+  box-shadow: 0 6rpx 18rpx rgba(79, 172, 254, 0.4);
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.calculate-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 3rpx 9rpx rgba(79, 172, 254, 0.3);
+}
+
+.calculate-btn:hover {
+  background-color: #e0a800;
+}
+
+/* 生成分析按钮 */
+.generate-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin-top: 40rpx;
+  margin-bottom: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  outline: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 移除按钮的默认样式 */
+.btn {
+  outline: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 修复可能的焦点样式 */
+.btn:focus,
+.btn:active {
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.generate-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 3rpx 9rpx rgba(102, 126, 234, 0.3);
+}
+
+.generate-btn:hover {
+  background-color: #218838;
+}
+
+/* 表单输入聚焦样式 */
+.form-input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2rpx rgba(52, 152, 219, 0.2);
+}
+
+/* 临时测试输入框样式 */
+.test-section {
+  margin-top: 30rpx;
+  padding: 20rpx;
+  background-color: #fff3cd;
+  border: 2rpx solid #ffeeba;
+  border-radius: 12rpx;
+}
+
+.test-label {
+  font-size: 24rpx;
+  color: #856404;
+  margin-bottom: 15rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.test-input {
+  width: 100%;
+  padding: 16rpx 20rpx;
+  border: 2rpx solid #ffeeba;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  text-align: center;
+  height: 64rpx;
+  line-height: 32rpx;
+}
+
+.test-input:focus {
+  border-color: #856404;
+  box-shadow: 0 0 0 2rpx rgba(133, 100, 4, 0.2);
+}
+
+/* 按钮点击效果 */
+.btn:active {
+  transform: translateY(2rpx);
+}
+
+/* 响应式设计 */
+@media (max-width: 375rpx) {
+  .form-row {
+    flex-direction: column;
+    gap: 15rpx;
+  }
+  
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15rpx;
+  }
+  
+  .container {
+    padding: 20rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-section,
+.pillars-section,
+.luck-section {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 自定义加载组件样式 */
+.custom-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4rpx);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.loading-content {
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  width: 85%;
+  max-width: 600rpx;
+  box-shadow: 0 20rpx 60rpx rgba(102, 126, 234, 0.5);
+  animation: slideIn 0.4s ease-out;
+  text-align: center;
+  outline: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 确保所有子元素都没有红色边框或轮廓 */
+.custom-loading .loading-mask,
+.custom-loading .loading-content,
+.custom-loading .loading-spinner,
+.custom-loading .loading-info,
+.custom-loading .loading-timer,
+.custom-loading .loading-progress,
+.custom-loading .spinner-circle,
+.custom-loading .spinner-text,
+.custom-loading .loading-title,
+.custom-loading .loading-subtitle,
+.custom-loading .timer-label,
+.custom-loading .timer-value,
+.custom-loading .progress-bar,
+.custom-loading .progress-fill,
+.custom-loading .progress-text {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 修复可能的渲染问题 */
+.spinner-circle {
+  box-sizing: border-box;
+  /* 确保边框不会溢出 */
+}
+
+.progress-bar {
+  box-sizing: border-box;
+  /* 确保进度条不会产生意外的边框 */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50rpx) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.spinner-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border: 8rpx solid rgba(255, 255, 255, 0.2);
+  border-top: 8rpx solid #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.loading-info {
+  margin-bottom: 40rpx;
+}
+
+.loading-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.loading-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.loading-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.timer-label {
+  font-weight: bold;
+  margin-right: 10rpx;
+}
+
+.timer-value {
+  font-family: monospace;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.loading-progress {
+  margin-top: 20rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffd700, #ffed4e);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-align: center;
+}

@@ -1,0 +1,132 @@
+<view class="container">
+  <!-- 标题部分 -->
+  <view class="header">
+    <view class="main-title">输入八字信息</view>
+    <view class="sub-title">填写您的四柱与大运信息</view>
+  </view>
+  
+  <!-- 基本信息 -->
+  <view class="form-section">
+    <view class="form-row">
+      <view class="form-col">
+        <view class="input-label">姓名 (可选)</view>
+        <input class="form-input" placeholder="姓名" bindinput="onNameInput" value="{{name}}" />
+      </view>
+      <view class="form-col">
+        <view class="input-label">性别</view>
+        <picker class="gender-picker" bindchange="onGenderChange" value="{{genderIndex}}" range="{{genderOptions}}">
+          <view class="picker-selected">{{genderOptions[genderIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 四柱干支 -->
+  <view class="pillars-section">
+    <view class="section-title">
+      <text class="section-icon">⭐</text>
+      四柱干支
+    </view>
+    <view class="input-label">出生日期 (阳历)</view>
+    <view class="birth-date-input">
+      <input class="form-input date-input" type="number" placeholder="年" bindinput="onYearInput" value="{{year}}" />
+      <text class="date-separator">-</text>
+      <input class="form-input date-input" type="number" placeholder="月" bindinput="onMonthInput" value="{{month}}" />
+      <text class="date-separator">-</text>
+      <input class="form-input date-input" type="number" placeholder="日" bindinput="onDayInput" value="{{day}}" />
+      <text class="date-separator"> </text>
+      <input class="form-input date-input" type="number" placeholder="时" bindinput="onHourInput" value="{{hour}}" />
+      <text class="time-unit">时</text>
+    </view>
+    <button class="btn btn-primary calculate-btn" bindtap="calculateFourPillars">计算四柱干支</button>
+    <view class="pillars-grid">
+      <view class="pillar-item">
+        <view class="pillar-label">年柱</view>
+        <view class="pillar-value">{{fourPillars[0] || ''}}</view>
+      </view>
+      <view class="pillar-item">
+        <view class="pillar-label">月柱</view>
+        <view class="pillar-value">{{fourPillars[1] || ''}}</view>
+      </view>
+      <view class="pillar-item">
+        <view class="pillar-label">日柱</view>
+        <view class="pillar-value">{{fourPillars[2] || ''}}</view>
+      </view>
+      <view class="pillar-item">
+        <view class="pillar-label">时柱</view>
+        <view class="pillar-value">{{fourPillars[3] || ''}}</view>
+      </view>
+    </view>
+    
+  </view>
+  
+  <!-- 起运信息 -->
+  <view class="luck-section">
+    <view class="section-title">起运信息</view>
+    <view class="form-row">
+      <view class="form-col">
+        <view class="luck-display">
+          <view class="luck-value">{{startAge || '-'}}</view>
+          <view class="input-desc">起运年龄 (虚岁)</view>
+        </view>
+      </view>
+      <view class="form-col">
+        <view class="luck-display">
+          <view class="luck-value">{{firstLuck || '-'}}</view>
+          <view class="input-desc">第一步大运</view>
+        </view>
+      </view>
+    </view>
+    <view class="luck-direction">
+      <text class="direction-label">大运方向:</text>
+      <text class="direction-value">{{directionStr || '-'}}({{directionStr === '顺行' ? 'Forward' : directionStr === '逆行' ? 'Backward' : '-'}})</text>
+    </view>
+  </view>
+  
+
+  
+  <!-- AI模型配置
+  <view class="form-section">
+    <view class="form-label">AI模型配置</view>
+    <input class="form-input" placeholder="模型名称" bindinput="onModelInput" value="{{model}}" />
+    <input class="form-input" placeholder="API Base URL" bindinput="onBaseUrlInput" value="{{baseUrl}}" />
+    <input class="form-input" placeholder="API Key" password="true" bindinput="onApiKeyInput" value="{{apiKey}}" />
+  </view> -->
+  
+  <!-- 生成分析按钮 -->
+  <button class="btn btn-primary generate-btn" bindtap="generateAnalysis">生成起运分析</button>
+  
+  <!-- 临时测试输入框
+  <view class="test-section">
+    <view class="test-label">测试跳转: 输入"口"直接跳转到结果页</view>
+    <input 
+      class="test-input" 
+      placeholder="输入口直接跳转到结果页" 
+      bindinput="onTestInput" 
+      auto-focus="{{false}}"
+    />
+  </view> -->
+  
+  <!-- 自定义加载组件 -->
+  <view class="custom-loading" wx:if="{{showLoading}}">
+    <view class="loading-mask"></view>
+    <view class="loading-content">
+      <view class="loading-spinner">
+        <view class="spinner-circle"></view>
+        <view class="spinner-text">AI正在分析中...</view>
+      </view>
+      <view class="loading-info">
+        <view class="loading-title">生成起运分析报告</view>
+        <view class="loading-subtitle">正在为您计算人生K线图</view>
+      </view>
+      <view class="loading-timer">
+        <text class="timer-label">耗时: </text>
+        <text class="timer-value">{{loadingSeconds}}秒</text>
+      </view>
+      <view class="loading-progress">
+        <progress percent="{{loadingProgress}}" stroke-width="10" color="#4CAF50" backgroundColor="#e0e0e0" class="progress-bar"></progress>
+        <view class="progress-text">{{loadingProgress}}%</view>
+      </view>
+    </view>
+  </view>
+</view>

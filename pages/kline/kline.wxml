@@ -1,0 +1,17 @@
+<view class="page-container">
+  <view class="header">
+    <text class="title">一生运势长卷</text>
+    <text class="subtitle">1994 - 2093 命理全景分析</text>
+  </view>
+  
+  <view class="chart-box">
+    <canvas type="2d" id="klineCanvas" 
+            bindtouchstart="onCanvasTouchStart"
+            bindtouchmove="onCanvasTouchMove"
+            bindtouchend="onCanvasTouchEnd"></canvas>
+  </view>
+  
+  <view class="footer">
+    <text>★ 标记为全盘最高运势点 | 绿色为吉，红色为凶</text>
+  </view>
+</view>
